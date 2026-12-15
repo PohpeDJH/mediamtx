@@ -14,7 +14,7 @@ const typeAuthorizationToken = 0x03
 // - draft-16, section 9.2.2.1
 // - draft-17, section 9.3.2
 // - draft-18/19/20, section 10.2.2
-// - draft-21/22, section 8.9
+// - draft-21/22/23, section 8.9
 type AuthorizationTokenAliasType uint64
 
 // AuthorizationTokenAliasTypeUseValue carries a token type and value without an alias.
@@ -27,6 +27,7 @@ const AuthorizationTokenAliasTypeUseValue AuthorizationTokenAliasType = 0x03
 // - draft-18/19/20, section 10.2.2
 // - draft-21, section 9.20.3
 // - draft-22, section 9.20.2
+// - draft-23, section 9.19.2
 type AuthorizationToken struct {
 	AliasType  AuthorizationTokenAliasType
 	TokenType  uint64

@@ -89,6 +89,18 @@ func TestUnmarshalMinimumVersion(t *testing.T) {
 			encoded:    []byte{0x35, 0x01},
 			decoded:    &parameter.IncludeProperties{Value: true},
 		},
+		{
+			name:       "expires",
+			minVersion: version.Draft23,
+			encoded:    []byte{0x08, 0x05},
+			decoded:    &parameter.Expires{Value: 5},
+		},
+		{
+			name:       "paused",
+			minVersion: version.Draft23,
+			encoded:    []byte{0x11, 0x01},
+			decoded:    &parameter.Paused{Value: true},
+		},
 	} {
 		t.Run(ca.name, func(t *testing.T) {
 			var params parameter.Parameters
@@ -105,7 +117,7 @@ func TestUnmarshalMinimumVersion(t *testing.T) {
 }
 
 func TestIncludeProperties(t *testing.T) {
-	for _, versio := range []version.Version{version.Draft20, version.Draft21, version.Draft22} {
+	for _, versio := range []version.Version{version.Draft20, version.Draft21, version.Draft22, version.Draft23} {
 		var params parameter.Parameters
 		n, err := params.Unmarshal(1, []byte{0x35, 0x00}, versio)
 		require.NoError(t, err)
